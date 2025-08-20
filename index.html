@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML & CSS Concepts Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f5f5f5;
+    }
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #555;
+      padding-bottom: 5px;
+    }
+    .gallery img {
+      width: 100px;
+      height: 100px;
+      margin: 5px;
+      border: 2px solid #ccc;
+    }
+    table, th, td {
+       border: 1px solid black;
+      border-collapse: collapse;
+      padding: 5px;
+      text-align: center; 
+    }
+    table {
+      margin-bottom: 20px;
+    }
+    .box {
+      width: 250px;
+      margin: 20px;
+      border: 5px solid #4CAF50;
+      padding: 20px;
+      background-color: #fff;
+    }
+    /* Week 4: Selector Examples */
+    p { color: blue; }   
+    #special { font-weight: bold; color: red; } 
+    .highlight { background-color: yellow; } 
+    h3, h4 { color: green; } /* group selector */
+    * { font-family: Verdana; } /* universal selector */
+    div > p { font-style: italic; } /* child combinator */
+    div p { font-size: 14px; } /* descendant */
+    p + span { color: purple; } /* adjacent sibling */
+    p ~ span { font-size: 12px; color: brown; } /* general sibling */
+    a:hover { color: orange; } /* pseudo-class */
+    p::first-letter { font-size: 24px; color: red; } /* pseudo-element */
+    input[type="text"] { border: 2px solid blue; } /* attribute selector */
+    /* Week 5: Colors & Background */
+    .color-demo {
+      color: rgb(255,0,0);
+      background-color: #e0e0e0;
+    }
+    .bg-fixed {
+      background-image: url('https://via.placeholder.com/150');
+      background-repeat: repeat-x;
+      background-attachment: fixed;
+      background-position: center 50%;
+      height: 200px;
+    }
+    .text-demo {
+      font-size: 18px;
+      font-weight: bold;
+      font-style: italic;
+      text-decoration: underline;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>HTML & CSS Concepts WebPage Creation</h1>
+
+  <!-- Week 1 -->
+  <h2> Lists, Links & Images</h2>
+  <h3>a. Lists</h3>
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ul>
+  <ol>
+    <li>Step One</li>
+    <li>Step Two</li>
+    <li>Step Three</li>
+  </ol>
+
+  <h3>b. Hyperlinks</h3>
+  <a href="https://www.google.com" target="_blank">Go to Google</a>
+
+  <h3>c. Images with Links</h3>
+  <a href="https://en.wikipedia.org/wiki/Amazon_rainforest" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Chegando_em_Anavilhanas.jpg/1280px-Chegando_em_Anavilhanas.jpg" alt="Amazon forest" width="120" height="120">
+  </a>
+  <a href="https://www.nationalgeographic.com/animals/mammals/facts/african-lion" target="_blank">
+    <img src="https://cdn.thewire.in/wp-content/uploads/2023/09/07154537/Lion_pose_6649531395.jpg" alt="African Lion" width="120" height="120">
+  </a>
+
+  <h3>d. Thumbnail Gallery</h3>
+  <div class="gallery">
+    <a href="https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Mount_Everest_as_seen_from_Drukair2_PLW_edit.jpg/960px-Mount_Everest_as_seen_from_Drukair2_PLW_edit.jpg" alt="Thumb1">
+    </a>
+    <a href="https://en.wikipedia.org/wiki/Nanga_Parbat#/media/File:Fairy_Meadows_and_the_view_of_Nanga_Parbat.jpg" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Fairy_Meadows_and_the_view_of_Nanga_Parbat.jpg/1280px-Fairy_Meadows_and_the_view_of_Nanga_Parbat.jpg" alt="Thumb2">
+    </a>
+  </div>
+
+  <!-- Week 2 -->
+  <h2> Tables, Forms & Frames</h2>
+  <h3>1. Table Example</h3>
+  <table>
+    <tr><th>Name</th><th>Age</th></tr>
+    <tr><td>Vijay</td><td>21</td></tr>
+    <tr><td>Babu</td><td>22</td></tr>
+  </table>
+
+  <h3>2. Timetable</h3>
+  <table cellspacing="5" cellpadding="5">
+    <caption>Class Timetable</caption>
+    <tr>
+      <th>Day</th><th>9-10</th><th>10-11</th>
+    </tr>
+    <tr>
+      <td rowspan="2">Monday</td><td>Math</td><td>Science</td>
+    </tr>
+    <tr>
+      <td colspan="2">Lab</td>
+    </tr>
+  </table>
+
+  <h3>3. Registration Form</h3>
+  <form>
+    <table>
+      <tr><td>Name:</td><td><input type="text" name="name"></td></tr>
+      <tr><td>Password:</td><td><input type="password"></td></tr>
+      <tr><td>Age:</td><td><input type="number"></td></tr>
+      <tr><td>DOB:</td><td><input type="date"></td></tr>
+      <tr><td>Gender:</td><td><input type="radio" name="g"> Male <input type="radio" name="g"> Female</td></tr>
+      <tr><td>Hobbies:</td><td><input type="checkbox"> Sports <input type="checkbox"> Music</td></tr>
+      <tr><td>Country:</td><td><select><option>India</option><option>USA</option><option >USA</option></select></td></tr>
+      <tr><td>About:</td><td><textarea></textarea></td></tr>
+      <tr><td colspan="2"><input type="submit"> <input type="reset"></td></tr>
+    </table>
+  </form>
+
+  
+
+  <!-- HTML5 -->
+  <h2>HTML5 Semantic Elements</h2>
+  <header><h3>Header Section</h3></header>
+  <nav>Navigation Menu</nav>
+  <main>
+    <article>
+      <h4>Rivers</h4>
+      <p>The Birth of a River</p>
+    </article>
+    <aside>"Rivers" redirects here. For other uses, see Rivers (disambiguation) and River (disambiguation).
+
+A boat floats on the Mekong, in Laos
+
+South America's Amazon River (dark blue) and the rivers which flow into it (medium blue). The darker green marks the Amazon's drainage basin or watershed
+A river is a natural stream of fresh water that flows on land or inside caves towards another body of water at a lower elevation, such as an ocean, lake, or another river. A river may run dry before reaching the end of its course if it runs out of water, or only flow during certain seasons. Rivers are regulated by the water cycle, the processes by which water moves around the Earth. Water first enters rivers through precipitation, whether from rainfall, the runoff of water down a slope, the melting of glaciers or snow, or seepage from aquifers beneath the surface of the Earth.
+
+Rivers flow in channeled watercourses and merge in confluences to form drainage basins, areas where surface water eventually flows to a common outlet. Rivers have a great effect on the landscape around them. They may regularly overflow their banks and flood the surrounding area, spreading nutrients to the surrounding area. Sediment or alluvium carried by rivers shapes the landscape around it, forming deltas and islands where the flow slows down. Rivers rarely run in a straight line, instead, they bend or meander; the locations of a river's banks can change frequently. Rivers get their alluvium from erosion, which carves rock into canyons and valleys.</aside>
+    <figure>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Pirogue_running_on_the_Mekong_at_golden_hour_between_Don_Det_and_Don_Khon_Laos.jpg/500px-Pirogue_running_on_the_Mekong_at_golden_hour_between_Don_Det_and_Don_Khon_Laos.jpg" alt="Figure">
+      <figcaption>Indian River</figcaption>
+    </figure>
+    <section>
+      <div>A <span class="highlight">Section Content</span></div>
+    </section>
+  </main>
+  <footer>Not all precipitation flows directly into rivers; some water seeps into underground aquifers.[3] These, in turn, can still feed rivers via the water table, the groundwater beneath the surface of the land stored in the soil. Water flows into rivers in places where the river's elevation is lower than that of the water table.[3] This phenomenon is why rivers can still flow even during times of drought.[3] Rivers are also fed by the melting of snow glaciers present in higher elevation regions.[3] In summer months, higher temperatures melt snow and ice, causing additional water to flow into rivers. Glacier melt can supplement snow melt in times like the late summer, when there may be less snow left to melt, helping to ensure that the rivers downstream of the glaciers have a continuous supply of water.[</footer>
+
+  <h3>Audio & Video</h3>
+  <audio controls>
+    <source src="soothing-river-flow-372456.mp3" type="audio/mpeg">
+  </audio>
+  <video width="320" height="240" controls>
+    <source src="20176158-uhd_2160_3840_60fps.mp4" type="video/mp4">
+  </video>
+
+  <!-- Week 4 -->
+  <h2> CSS Selectors</h2>
+  <div>
+    <p>This is inside div (child selector demo)</p>
+  </div>
+  <p id="special">This has ID selector</p>
+  <p class="highlight">This has class selector</p>
+  <p>Paragraph before span</p>
+  <span>Adjacent sibling span</span>
+  <span>General sibling span</span>
+
+  <!-- Week 5 -->
+  <h2> Colors, Fonts, Background </h2>
+  <div class="color-demo">This text demonstrates CSS colors.</div>
+  <div class="bg-fixed">Background stays fixed while scrolling.</div>
+  
+  
+
+</body>
+</html>
